@@ -5,7 +5,7 @@
 }
 
 :root {
-  --body-bg: #ffffff;
+  --body-bg: #fff;
   --text-color: #1c1e21;
   --border-color: black;
   --link-color: #1b43d4;
@@ -26,8 +26,8 @@
 
 body {
   margin: 0;
-  background: var(--body-bg);
   color: var(--text-color);
+  background: var(--body-bg);
 
   @media (prefers-reduced-motion: no-preference) {
     &.theme-change-animation-active {
@@ -46,11 +46,11 @@ a {
 hr {
   margin: 0.5rem 0;
   color: inherit;
+  opacity: 1;
   border: 0;
   border-top: 1px solid var(--border-color);
-  opacity: 1;
 }
 
 .fw-bold {
-  font-weight: bold;
+  font-weight: 700;
 }

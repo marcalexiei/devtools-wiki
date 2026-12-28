@@ -3,6 +3,8 @@ allowBuilds:
   esbuild: true
 
 minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - '@marcalexiei/*' # my own packages
 
 dedupePeers: true
 dedupePeerDependents: true

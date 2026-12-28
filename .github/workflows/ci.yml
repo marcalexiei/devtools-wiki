@@ -26,6 +26,7 @@ jobs:
         script:
           - format:check
           - lint
+          - lint:css
           - typecheck
           - build
           - test
