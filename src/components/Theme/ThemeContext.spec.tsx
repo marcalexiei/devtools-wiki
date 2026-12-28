@@ -1,5 +1,5 @@
 import { render, renderHook } from '@solidjs/testing-library';
-import { afterEach, describe, expect, it, vitest } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ThemeContextProvider, useThemeContext } from './ThemeContext.tsx';
 
@@ -7,7 +7,7 @@ describe('ThemeContext', () => {
   afterEach(() => {
     localStorage.clear();
 
-    vitest.useRealTimers();
+    vi.useRealTimers();
   });
 
   describe('defaults', () => {
@@ -21,7 +21,7 @@ describe('ThemeContext', () => {
     });
 
     it('should have "themeValue" set to "dark" if is present in localStorage by default', () => {
-      vitest.spyOn(localStorage, 'getItem').mockImplementationOnce(() => 'dark');
+      vi.spyOn(localStorage, 'getItem').mockReturnValueOnce('dark');
 
       const { result } = renderHook(useThemeContext, {
         wrapper: ThemeContextProvider,
@@ -32,7 +32,7 @@ describe('ThemeContext', () => {
     });
 
     it('should have "themeValue" set to "system" if is present in localStorage by default', () => {
-      vitest.spyOn(localStorage, 'getItem').mockImplementationOnce(() => 'invalid');
+      vi.spyOn(localStorage, 'getItem').mockReturnValueOnce('invalid');
 
       const { result } = renderHook(useThemeContext, {
         wrapper: ThemeContextProvider,
@@ -58,10 +58,10 @@ describe('ThemeContext', () => {
     type MediaQueryChangeHandler = (event: { matches: boolean }) => void;
     let mediaQueryChangeHandler: MediaQueryChangeHandler = () => {};
 
-    const removeEventListenerSpy = vitest.fn().mockImplementation(() => {
+    const removeEventListenerSpy = vi.fn().mockImplementation(() => {
       mediaQueryChangeHandler = () => {};
     });
-    vitest.spyOn(window, 'matchMedia').mockImplementation(
+    vi.spyOn(window, 'matchMedia').mockImplementation(
       (_mediaQuery: string) =>
         ({
           matches: false,
@@ -73,7 +73,7 @@ describe('ThemeContext', () => {
     );
 
     afterEach(() => {
-      vitest.clearAllMocks();
+      vi.clearAllMocks();
     });
 
     it('should update the value is `system` and media query prefer-color-schema change', () => {
@@ -123,11 +123,11 @@ describe('ThemeContext', () => {
 
       result.setThemeValue('dark');
 
-      expect(removeEventListenerSpy).toHaveBeenCalledOnce();
+      expect(removeEventListenerSpy).toHaveBeenCalledTimes(1);
 
       result.setThemeValue('light');
 
-      expect(removeEventListenerSpy).toHaveBeenCalledOnce();
+      expect(removeEventListenerSpy).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -144,13 +144,13 @@ describe('ThemeContext', () => {
   });
 
   it('should add `theme-change-animation-active` class to body with a short delay after being rendered', () => {
-    vitest.useFakeTimers();
+    vi.useFakeTimers();
 
     render(() => <ThemeContextProvider>Theme</ThemeContextProvider>);
 
     expect(document.body.classList.contains('theme-change-animation-active')).toBeFalsy();
 
-    vitest.advanceTimersByTime(350);
+    vi.advanceTimersByTime(350);
 
     expect(document.body.classList.contains('theme-change-animation-active')).toBeTruthy();
   });

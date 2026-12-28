@@ -1,19 +1,19 @@
 import { createMemoryHistory, MemoryRouter, Route } from '@solidjs/router';
 import { render, screen } from '@solidjs/testing-library';
-import { afterEach, describe, expect, it, vitest } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { AppPage404 } from '../../components/App/AppPage404.tsx';
 import { ThemeContextProvider } from '../../components/Theme/ThemeContext.tsx';
 
 import { Outgoing } from './Outgoing.tsx';
 
-vitest.mock('../../components/App/AppPage404', () => ({
-  AppPage404: vitest.fn(),
+vi.mock('../../components/App/AppPage404', () => ({
+  AppPage404: vi.fn(),
 }));
 
 describe('<Outgoing />', () => {
   afterEach(() => {
-    vitest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   it('go to 404 if no page is provided', () => {

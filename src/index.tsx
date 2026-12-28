@@ -18,16 +18,16 @@ if (window.location.search.startsWith('?/')) {
   window.history.replaceState('redirect', '', `/${APP_BASE_PATH}${path}`);
 }
 
-const Home = lazy(() =>
+const Home = lazy(async () =>
   import('./pages/Home/Home.tsx').then(({ Home: Cmp }) => ({ default: Cmp })),
 );
 
-const Outgoing = lazy(() =>
+const Outgoing = lazy(async () =>
   import('./pages/Outgoing/Outgoing.tsx').then(({ Outgoing: Cmp }) => ({
     default: Cmp,
   })),
 );
-const CategoryArticles = lazy(() =>
+const CategoryArticles = lazy(async () =>
   import('./pages/CategoryArticles/CategoryArticles.tsx').then(({ CategoryArticles: Cmp }) => ({
     default: Cmp,
   })),
@@ -54,6 +54,6 @@ render(
       </ThemeContextProvider>
     </QueryClientProvider>
   ),
-  // biome-ignore lint/style/noNonNullAssertion: not needed, this element is always present
-  document.getElementById('root')!,
+  // oxlint-disable-next-line typescript/no-non-null-assertion -- index.html always has it
+  document.querySelector('#root')!,
 );

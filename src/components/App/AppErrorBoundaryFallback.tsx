@@ -10,15 +10,12 @@ type AppErrorBoundaryFallbackFunction = Exclude<
 >;
 
 export const AppErrorBoundaryFallback: AppErrorBoundaryFallbackFunction = (
-  err,
+  err: { message?: unknown },
   reset,
 ): JSX.Element => {
-  let message = 'unknown';
-  if ('message' in err && typeof err.message === 'string') {
-    message = err.message;
-  }
+  const message = typeof err.message === 'string' ? err.message : 'unknown';
 
-  // biome-ignore lint/suspicious/noConsole: debug
+  // oxlint-disable-next-line no-console -- debug
   console.error(err);
 
   return (
@@ -29,7 +26,11 @@ export const AppErrorBoundaryFallback: AppErrorBoundaryFallbackFunction = (
 
           <p>Message: {message}</p>
 
-          <button type="button" onClick={() => reset()}>
+          <button
+            type="button"
+            onClick={() => {
+              reset();
+            }}>
             Try again
           </button>
         </>

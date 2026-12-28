@@ -1,4 +1,4 @@
-import { createQuery } from '@tanstack/solid-query';
+import { useQuery } from '@tanstack/solid-query';
 import type { JSX, ParentProps } from 'solid-js';
 import { Match, Switch } from 'solid-js';
 import { z } from 'zod';
@@ -8,7 +8,7 @@ import { UIPageLayoutLoading } from './components/UIPage/UIPageLayoutLoading.tsx
 import { DEV_TOOL_ARTICLE_CATEGORY_SCHEMA } from './models/DevToolArticleCategory.ts';
 
 export function App(props: ParentProps): JSX.Element {
-  const query = createQuery(() => ({
+  const query = useQuery(() => ({
     queryKey: ['categories'],
     queryFn: async () => {
       const categoriesResponse = await import('./data/categories.json');

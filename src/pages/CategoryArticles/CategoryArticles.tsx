@@ -1,4 +1,4 @@
-import { createQuery } from '@tanstack/solid-query';
+import { useQuery } from '@tanstack/solid-query';
 import type { JSX } from 'solid-js';
 import { createMemo, Match, Switch } from 'solid-js';
 import { z } from 'zod';
@@ -16,7 +16,7 @@ interface CategoryArticlesProps {
 }
 
 export function CategoryArticles(props: CategoryArticlesProps): JSX.Element {
-  const categoryID = props.categoryID;
+  const { categoryID } = props;
 
   const appContextData = useAppContext();
 
@@ -24,10 +24,10 @@ export function CategoryArticles(props: CategoryArticlesProps): JSX.Element {
     appContextData.categories.find((it) => it.id === categoryID),
   );
 
-  const query = createQuery(() => ({
+  const query = useQuery(() => ({
     queryKey: ['articles', categoryID],
     queryFn: async () => {
-      const articles = await import(`../../data/categories/${categoryID}.json`);
+      const articles: unknown = await import(`../../data/categories/${categoryID}.json`);
 
       const schema = z.object({
         articles: z.array(DEV_TOOL_ARTICLE_SCHEMA),
@@ -56,7 +56,7 @@ export function CategoryArticles(props: CategoryArticlesProps): JSX.Element {
           <p>Error: {query.error?.message}</p>
         </Match>
         <Match when={query.isSuccess}>
-          <CategoryArticlesView articles={query?.data?.articles as never} />
+          <CategoryArticlesView articles={query.data?.articles as never} />
         </Match>
       </Switch>
     </AppPage>

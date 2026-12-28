@@ -19,7 +19,7 @@ export function CategoryArticlesArticle(props: CategoryArticlesProps): JSX.Eleme
 
       {Array.isArray(article.description) && (
         <div style={{ 'margin-bottom': '1rem' }}>
-          <For each={article.description as Array<string>}>
+          <For each={article.description}>
             {(it) => <p style={{ 'margin-top': 0, 'margin-bottom': 0 }}>{it}</p>}
           </For>
         </div>

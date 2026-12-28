@@ -43,5 +43,9 @@ updates:
         applies-to: 'version-updates'
         dependency-type: 'development'
         patterns:
-          - '@biomejs/biome'
-          - '@marcalexiei/biome-config'
+          - '@marcalexiei/oxfmt-config'
+          - '@marcalexiei/oxlint-config'
+          - 'eslint-plugin-solid'
+          - 'oxfmt'
+          - 'oxlint'
+          - 'oxlint-tsgolint'

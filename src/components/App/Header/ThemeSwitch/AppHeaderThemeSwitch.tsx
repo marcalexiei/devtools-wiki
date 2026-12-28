@@ -1,7 +1,8 @@
 import type { JSX } from 'solid-js';
 import { For } from 'solid-js';
 
-import { type ThemeValue, useThemeContext } from '../../../Theme/ThemeContext.tsx';
+import { useThemeContext } from '../../../Theme/ThemeContext.tsx';
+import type { ThemeValue } from '../../../Theme/ThemeContext.tsx';
 import { UISwitchItem, UISwitchRoot } from '../../../UISwitch/UISwitch.tsx';
 
 import { AppHeaderThemeSwitchIcon } from './AppHeaderThemeSwitchIcon.tsx';

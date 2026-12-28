@@ -18,10 +18,12 @@ describe('<App />', () => {
     expect(screen.queryByText('Should not appear')).toBeFalsy();
   });
 
-  it('should render children when category is loaded successfully ', async () => {
+  it('should render children when category is loaded successfully', async () => {
     render(() => <App>Loaded</App>, { wrapper: Wrapper });
 
-    await waitFor(() => expect(screen.queryByText('Loading...')).toBeFalsy());
+    await waitFor(() => {
+      expect(screen.queryByText('Loading...')).toBeFalsy();
+    });
 
     screen.getByText('Loaded');
   });
