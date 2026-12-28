@@ -7,14 +7,14 @@ function UISwitchRoot(props: ParentProps): JSX.Element {
   return <div class="ui-switch">{props.children}</div>;
 }
 
-interface UISwitchItem extends ParentProps {
+interface UISwitchItemProps extends ParentProps {
   name: string;
   value: string;
   checked: boolean;
   onChange: JSX.ChangeEventHandler<HTMLInputElement, Event>;
 }
 
-function UISwitchItem(props: UISwitchItem): JSX.Element {
+function UISwitchItem(props: UISwitchItemProps): JSX.Element {
   const [childrenProps, checkboxProps, restProps] = splitProps(
     props,
     ['children'],

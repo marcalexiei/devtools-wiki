@@ -1,23 +1,22 @@
 import { fireEvent, render, screen } from '@solidjs/testing-library';
-import { describe, expect, it, vitest } from 'vitest';
-import {
-  ThemeContextProvider,
-  type ThemeValue,
-  type useThemeContext,
-} from '../../../Theme/ThemeContext.tsx';
+import { describe, expect, it, vi } from 'vitest';
+
+import { ThemeContextProvider } from '../../../Theme/ThemeContext.tsx';
+import type { ThemeValue, useThemeContext } from '../../../Theme/ThemeContext.tsx';
+
 import { AppHeaderThemeSwitch } from './AppHeaderThemeSwitch.tsx';
 
-const mocks = vitest.hoisted(() => {
+const mocks = vi.hoisted(() => {
   let testThemeValue: ThemeValue = 'system';
   return {
-    themeValue: vitest.fn().mockImplementation(() => testThemeValue),
-    setThemeValue: vitest.fn().mockImplementation((v: ThemeValue) => {
+    themeValue: vi.fn().mockImplementation(() => testThemeValue),
+    setThemeValue: vi.fn().mockImplementation((v: ThemeValue) => {
       testThemeValue = v;
     }),
   };
 });
 
-vitest.mock('../../../Theme/ThemeContext', async (importOriginal) => {
+vi.mock('../../../Theme/ThemeContext', async (importOriginal) => {
   const actual = await importOriginal<{
     ThemeContextProvider: typeof ThemeContextProvider;
     useThemeContext: typeof useThemeContext;
@@ -44,13 +43,11 @@ describe('<AppHeaderThemeSwitch />', () => {
   it('should change `value` when pressing a new checkbox', () => {
     render(() => <AppHeaderThemeSwitch />, { wrapper: ThemeContextProvider });
 
-    expect(mocks.setThemeValue).not.toHaveBeenCalledOnce();
+    expect(mocks.setThemeValue).not.toHaveBeenCalled();
 
-    fireEvent.click(
-      screen.getByRole('radio', { name: 'Light theme', checked: false }),
-    );
+    fireEvent.click(screen.getByRole('radio', { name: 'Light theme', checked: false }));
 
-    expect(mocks.setThemeValue).toHaveBeenCalledOnce();
+    expect(mocks.setThemeValue).toHaveBeenCalledTimes(1);
 
     screen.getByRole('radio', { name: 'System theme', checked: false });
     screen.getByRole('radio', { name: 'Dark theme', checked: false });

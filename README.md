@@ -14,7 +14,8 @@ Once finished will be deployed using github pages.
 
 [`solidjs`]: https://www.solidjs.com
 [`@tanstack/solid-query`]: https://tanstack.com/query/latest/docs/framework/solid/overview
-[`biome`]: https://biomejs.dev
+[`oxfmt`]: https://oxc.rs/docs/guide/usage/formatter
+[`oxlint`]: https://oxc.rs/docs/guide/usage/linter
 [`vite`]: https://vite.dev
 [`vitest`]: https://vitest.dev
 
@@ -22,6 +23,6 @@ Once finished will be deployed using github pages.
 | ------------------------ | ------------------------- |
 | Application core         | [`solidjs`]               |
 | Async request management | [`@tanstack/solid-query`] |
-| Format and lint          | [`biome`]                 |
+| Format and lint          | [`oxfmt`], [`oxlint`]     |
 | Build                    | [`vite`]                  |
 | Unit test                | [`vitest`]                |

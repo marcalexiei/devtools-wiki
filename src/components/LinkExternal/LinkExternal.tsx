@@ -6,9 +6,5 @@ interface LinkExternalProps extends ParentProps {
 }
 
 export function LinkExternal(props: LinkExternalProps): JSX.Element {
-  return (
-    <A href={`/outgoing?url=${encodeURIComponent(props.url)}`}>
-      {props.children}
-    </A>
-  );
+  return <A href={`/outgoing?url=${encodeURIComponent(props.url)}`}>{props.children}</A>;
 }

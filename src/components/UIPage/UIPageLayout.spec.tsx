@@ -1,18 +1,15 @@
 import { render, screen } from '@solidjs/testing-library';
 import { describe, expect, it } from 'vitest';
+
 import { UIPageLayout } from './UIPageLayout.tsx';
 
 describe('<UIPageLayout />', () => {
   it('should print content', () => {
-    render(() => (
-      <UIPageLayout
-        content={<p data-testid="custom-content">custom content</p>}
-      />
-    ));
+    render(() => <UIPageLayout content={<p data-testid="custom-content">custom content</p>} />);
 
-    expect(
-      screen.getByTestId('custom-content').textContent,
-    ).toMatchInlineSnapshot(`"custom content"`);
+    expect(screen.getByTestId('custom-content').textContent).toMatchInlineSnapshot(
+      `"custom content"`,
+    );
   });
 
   it('should print header with a separator', () => {
@@ -23,9 +20,9 @@ describe('<UIPageLayout />', () => {
       />
     ));
 
-    expect(
-      screen.getByTestId('custom-header').textContent,
-    ).toMatchInlineSnapshot(`"custom header"`);
+    expect(screen.getByTestId('custom-header').textContent).toMatchInlineSnapshot(
+      `"custom header"`,
+    );
 
     expect(screen.getAllByRole('separator')).toHaveLength(1);
   });
@@ -38,9 +35,9 @@ describe('<UIPageLayout />', () => {
       />
     ));
 
-    expect(
-      screen.getByTestId('custom-navigation').textContent,
-    ).toMatchInlineSnapshot(`"custom header"`);
+    expect(screen.getByTestId('custom-navigation').textContent).toMatchInlineSnapshot(
+      `"custom header"`,
+    );
 
     expect(screen.getAllByRole('separator')).toHaveLength(1);
   });
@@ -49,20 +46,18 @@ describe('<UIPageLayout />', () => {
     render(() => (
       <UIPageLayout
         header={<header data-testid="custom-header">custom header</header>}
-        navigation={
-          <nav data-testid="custom-navigation">custom navigation</nav>
-        }
+        navigation={<nav data-testid="custom-navigation">custom navigation</nav>}
         content={<p data-testid="custom-content">custom content</p>}
       />
     ));
 
-    expect(
-      screen.getByTestId('custom-header').textContent,
-    ).toMatchInlineSnapshot(`"custom header"`);
+    expect(screen.getByTestId('custom-header').textContent).toMatchInlineSnapshot(
+      `"custom header"`,
+    );
 
-    expect(
-      screen.getByTestId('custom-navigation').textContent,
-    ).toMatchInlineSnapshot(`"custom navigation"`);
+    expect(screen.getByTestId('custom-navigation').textContent).toMatchInlineSnapshot(
+      `"custom navigation"`,
+    );
 
     expect(screen.getAllByRole('separator')).toHaveLength(2);
   });

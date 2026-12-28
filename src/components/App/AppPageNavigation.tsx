@@ -28,8 +28,7 @@ export function AppPageNavigation(): JSX.Element {
           padding: 0,
           display: 'flex',
           gap: '0.5rem',
-        }}
-      >
+        }}>
         <li>
           <AppPageNavigationLink href="/home">Home</AppPageNavigationLink>
         </li>

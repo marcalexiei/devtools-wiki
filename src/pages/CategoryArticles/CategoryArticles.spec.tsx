@@ -2,13 +2,15 @@ import { createMemoryHistory, MemoryRouter, Route } from '@solidjs/router';
 import { render, screen, waitFor } from '@solidjs/testing-library';
 import { QueryClientProvider } from '@tanstack/solid-query';
 import type { JSX, ParentProps } from 'solid-js';
-import { afterEach, describe, expect, it, vitest } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
 import { AppQueryClient } from '../../AppQueryClient.ts';
 import { AppContextProvider } from '../../components/App/AppContext.tsx';
 import { AppPage404 } from '../../components/App/AppPage404.tsx';
 import { ThemeContextProvider } from '../../components/Theme/ThemeContext.tsx';
 import type { DevToolArticle } from '../../models/DevToolArticle.ts';
 import type { DevToolArticleCategory } from '../../models/DevToolArticleCategory.ts';
+
 import { CategoryArticles } from './CategoryArticles.tsx';
 
 const CATEGORIES_MOCK: Array<DevToolArticleCategory> = [
@@ -43,26 +45,24 @@ const ARTICLES_MOCK: Array<DevToolArticle> = [
   },
 ];
 
-vitest.mock('../../components/App/AppPage404', () => ({
-  AppPage404: vitest.fn(),
+vi.mock('../../components/App/AppPage404', () => ({
+  AppPage404: vi.fn(),
 }));
 
-vitest.mock('../../data/categories/fun.json', () => ({
+vi.mock('../../data/categories/fun.json', () => ({
   articles: ARTICLES_MOCK,
 }));
 
 describe('<CategoryArticles />', () => {
   afterEach(() => {
-    vitest.resetAllMocks();
+    vi.resetAllMocks();
   });
 
   type RenderCategoryArticlesResult = ReturnType<typeof render> & {
     history: ReturnType<typeof createMemoryHistory>;
   };
 
-  function renderCategoryArticles(
-    ui: () => JSX.Element,
-  ): RenderCategoryArticlesResult {
+  function renderCategoryArticles(ui: () => JSX.Element): RenderCategoryArticlesResult {
     const history = createMemoryHistory();
 
     function Wrapper(props: ParentProps) {
@@ -82,7 +82,7 @@ describe('<CategoryArticles />', () => {
     return { ...render(ui, { wrapper: Wrapper }), history };
   }
 
-  it('should display loading ', () => {
+  it('should display loading', () => {
     renderCategoryArticles(() => <CategoryArticles categoryID="fun" />);
 
     screen.getByText('Loading...');
@@ -91,17 +91,17 @@ describe('<CategoryArticles />', () => {
   it('should show 404 when categoryID does not exists', () => {
     renderCategoryArticles(() => <CategoryArticles categoryID="asd" />);
 
-    expect(AppPage404).toHaveBeenCalledOnce();
+    expect(AppPage404).toHaveBeenCalledTimes(1);
   });
 
   it('Loads all category articles', async () => {
     renderCategoryArticles(() => <CategoryArticles categoryID="fun" />);
 
-    await waitFor(() => expect(screen.queryByText('Loading...')).toBeFalsy());
+    await waitFor(() => {
+      expect(screen.queryByText('Loading...')).toBeFalsy();
+    });
 
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(
-      ARTICLES_MOCK.length,
-    );
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(ARTICLES_MOCK.length);
 
     for (const article of ARTICLES_MOCK) {
       screen.getByRole('heading', { name: article.title });

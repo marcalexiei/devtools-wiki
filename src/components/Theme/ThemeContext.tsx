@@ -22,9 +22,7 @@ interface ThemeContextProviderProps {
 }
 
 export function ThemeContextProvider(props: ThemeContextProviderProps) {
-  const themeLocalStorage = localStorage.getItem('theme') as
-    | ThemeValue
-    | undefined;
+  const themeLocalStorage = localStorage.getItem('theme') as ThemeValue | undefined;
 
   const [themeValue, setThemeValue] = createSignal<ThemeValue>(
     ['dark', 'light', 'system'].includes(themeLocalStorage as ThemeValue)
@@ -47,9 +45,7 @@ export function ThemeContextProvider(props: ThemeContextProviderProps) {
           document.head.parentElement?.setAttribute('data-theme', value);
         };
 
-        const mediaQueryResult = window.matchMedia(
-          '(prefers-color-scheme: dark)',
-        );
+        const mediaQueryResult = window.matchMedia('(prefers-color-scheme: dark)');
 
         handler(mediaQueryResult);
 
@@ -89,9 +85,7 @@ export function useThemeContext() {
   const value = useContext(ThemeContext);
 
   if (value === undefined) {
-    throw new Error(
-      'useThemeContext must be used within a ThemeContextProvider',
-    );
+    throw new Error('useThemeContext must be used within a ThemeContextProvider');
   }
   return value;
 }

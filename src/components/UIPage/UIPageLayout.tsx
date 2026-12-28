@@ -18,8 +18,7 @@ export function UIPageLayout(props: UIPageLayoutProps): JSX.Element {
         'max-width': '740px',
         padding: '0 1rem',
         margin: 'auto',
-      }}
-    >
+      }}>
       {props.header && (
         <>
           {props.header}
