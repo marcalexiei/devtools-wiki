@@ -42,7 +42,7 @@ export default defineConfig({
       },
     },
     {
-      files: ['src/**/*.spec.{ts,tsx}'],
+      files: ['{src,stylelint}/**/*.spec.{ts,tsx}'],
       ...vitestConfig,
       // Enabling `jest` alongside `vitest` reports every shared rule twice.
       plugins: ['vitest'],
@@ -62,7 +62,7 @@ export default defineConfig({
       },
     },
     {
-      files: ['*.config.ts'],
+      files: ['*.config.ts', 'stylelint/**/*.ts'],
       ...nodeConfig,
       env: { node: true },
     },

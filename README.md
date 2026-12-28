@@ -16,13 +16,14 @@ Once finished will be deployed using github pages.
 [`@tanstack/solid-query`]: https://tanstack.com/query/latest/docs/framework/solid/overview
 [`oxfmt`]: https://oxc.rs/docs/guide/usage/formatter
 [`oxlint`]: https://oxc.rs/docs/guide/usage/linter
+[`stylelint`]: https://stylelint.io
 [`vite`]: https://vite.dev
 [`vitest`]: https://vitest.dev
 
-| Feature                  | Used library              |
-| ------------------------ | ------------------------- |
-| Application core         | [`solidjs`]               |
-| Async request management | [`@tanstack/solid-query`] |
-| Format and lint          | [`oxfmt`], [`oxlint`]     |
-| Build                    | [`vite`]                  |
-| Unit test                | [`vitest`]                |
+| Feature                  | Used library                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Application core         | [`solidjs`]                                                                  |
+| Async request management | [`@tanstack/solid-query`]                                                    |
+| Format and lint          | [`oxfmt`], [`oxlint`], [`stylelint`] ([custom rules](./stylelint/README.md)) |
+| Build                    | [`vite`]                                                                     |
+| Unit test                | [`vitest`]                                                                   |

@@ -3,6 +3,10 @@ allowBuilds:
   esbuild: true
 
 minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  # my own packages
+  - '@marcalexiei/*'
+  - 'stylelint-doc-generator'
 
 dedupePeers: true
 dedupePeerDependents: true
