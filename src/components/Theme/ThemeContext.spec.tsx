@@ -1,5 +1,6 @@
 import { render, renderHook } from '@solidjs/testing-library';
 import { afterEach, describe, expect, it, vitest } from 'vitest';
+
 import { ThemeContextProvider, useThemeContext } from './ThemeContext.tsx';
 
 describe('ThemeContext', () => {
@@ -16,39 +17,29 @@ describe('ThemeContext', () => {
       });
 
       expect(result.themeValue()).toBe('system');
-      expect(document.head.parentElement?.getAttribute('data-theme')).toBe(
-        'light',
-      );
+      expect(document.head.parentElement?.getAttribute('data-theme')).toBe('light');
     });
 
     it('should have "themeValue" set to "dark" if is present in localStorage by default', () => {
-      vitest
-        .spyOn(localStorage, 'getItem')
-        .mockImplementationOnce(() => 'dark');
+      vitest.spyOn(localStorage, 'getItem').mockImplementationOnce(() => 'dark');
 
       const { result } = renderHook(useThemeContext, {
         wrapper: ThemeContextProvider,
       });
 
       expect(result.themeValue()).toBe('dark');
-      expect(document.head.parentElement?.getAttribute('data-theme')).toBe(
-        'dark',
-      );
+      expect(document.head.parentElement?.getAttribute('data-theme')).toBe('dark');
     });
 
     it('should have "themeValue" set to "system" if is present in localStorage by default', () => {
-      vitest
-        .spyOn(localStorage, 'getItem')
-        .mockImplementationOnce(() => 'invalid');
+      vitest.spyOn(localStorage, 'getItem').mockImplementationOnce(() => 'invalid');
 
       const { result } = renderHook(useThemeContext, {
         wrapper: ThemeContextProvider,
       });
 
       expect(result.themeValue()).toBe('system');
-      expect(document.head.parentElement?.getAttribute('data-theme')).toBe(
-        'light',
-      );
+      expect(document.head.parentElement?.getAttribute('data-theme')).toBe('light');
     });
   });
 
@@ -60,9 +51,7 @@ describe('ThemeContext', () => {
     result.setThemeValue('dark');
 
     expect(result.themeValue()).toBe('dark');
-    expect(document.head.parentElement?.getAttribute('data-theme')).toBe(
-      'dark',
-    );
+    expect(document.head.parentElement?.getAttribute('data-theme')).toBe('dark');
   });
 
   describe('media query prefer-color-schema', () => {
@@ -76,10 +65,7 @@ describe('ThemeContext', () => {
       (_mediaQuery: string) =>
         ({
           matches: false,
-          addEventListener: (
-            _eventName: string,
-            handler: MediaQueryChangeHandler,
-          ) => {
+          addEventListener: (_eventName: string, handler: MediaQueryChangeHandler) => {
             mediaQueryChangeHandler = handler;
           },
           removeEventListener: removeEventListenerSpy,
@@ -146,9 +132,7 @@ describe('ThemeContext', () => {
   });
 
   it('should remove attribute on unmount', () => {
-    const { unmount } = render(() => (
-      <ThemeContextProvider>Theme</ThemeContextProvider>
-    ));
+    const { unmount } = render(() => <ThemeContextProvider>Theme</ThemeContextProvider>);
 
     const htmlNode = document.head.parentElement as HTMLElement;
 
@@ -164,14 +148,10 @@ describe('ThemeContext', () => {
 
     render(() => <ThemeContextProvider>Theme</ThemeContextProvider>);
 
-    expect(
-      document.body.classList.contains('theme-change-animation-active'),
-    ).toBeFalsy();
+    expect(document.body.classList.contains('theme-change-animation-active')).toBeFalsy();
 
     vitest.advanceTimersByTime(350);
 
-    expect(
-      document.body.classList.contains('theme-change-animation-active'),
-    ).toBeTruthy();
+    expect(document.body.classList.contains('theme-change-animation-active')).toBeTruthy();
   });
 });

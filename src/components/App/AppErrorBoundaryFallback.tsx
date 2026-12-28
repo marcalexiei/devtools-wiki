@@ -1,5 +1,7 @@
 import type { ComponentProps, ErrorBoundary, JSX } from 'solid-js';
+
 import { UIPageLayout } from '../UIPage/UIPageLayout.tsx';
+
 import { AppPageTitle } from './AppPage.tsx';
 
 type AppErrorBoundaryFallbackFunction = Exclude<

@@ -1,17 +1,16 @@
 {
   "name": "@marcalexiei/devtools-wiki",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
   "description": "Static site with a list of development resources",
   "keywords": [],
-  "author": "Marco Pasqualetti @marcalexiei",
   "license": "MIT",
+  "author": "Marco Pasqualetti @marcalexiei",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/marcalexiei/devtools-wiki.git"
   },
   "type": "module",
-  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975",
   "scripts": {
     "dev": "vite",
     "dev:typecheck": "pnpm run typecheck -- --watch",
@@ -44,6 +43,7 @@
     "vite-plugin-solid": "2.11.12",
     "vitest": "3.2.4"
   },
+  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975",
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"

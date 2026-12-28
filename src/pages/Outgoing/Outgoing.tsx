@@ -1,6 +1,7 @@
 import { A, useSearchParams } from '@solidjs/router';
 import type { JSX } from 'solid-js';
 import { createMemo } from 'solid-js';
+
 import { AppPageTitle } from '../../components/App/AppPage.tsx';
 import { AppPage404 } from '../../components/App/AppPage404.tsx';
 import { AppHeader } from '../../components/App/Header/AppHeader.tsx';

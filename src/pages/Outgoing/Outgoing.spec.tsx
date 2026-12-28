@@ -1,8 +1,10 @@
 import { createMemoryHistory, MemoryRouter, Route } from '@solidjs/router';
 import { render, screen } from '@solidjs/testing-library';
 import { afterEach, describe, expect, it, vitest } from 'vitest';
+
 import { AppPage404 } from '../../components/App/AppPage404.tsx';
 import { ThemeContextProvider } from '../../components/Theme/ThemeContext.tsx';
+
 import { Outgoing } from './Outgoing.tsx';
 
 vitest.mock('../../components/App/AppPage404', () => ({
@@ -79,8 +81,6 @@ describe('<Outgoing />', () => {
     const continueToExternalLink = screen.getByRole('link', {
       name: 'Continue to the external site',
     });
-    expect(continueToExternalLink.getAttribute('href')).toStrictEqual(
-      outgoingURL,
-    );
+    expect(continueToExternalLink.getAttribute('href')).toStrictEqual(outgoingURL);
   });
 });

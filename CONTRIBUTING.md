@@ -27,7 +27,7 @@ When installing a new dependency check if it can be added to one of dependabot g
 Deploy is performed via GitHub Actions, hence is completely automated:
 
 1. When merging on `main` `CI` workflow is run.
-2. After its completion  `CD` workflow is triggered
+2. After its completion `CD` workflow is triggered
 3. If `CI` workflow is completed successfully then `CD` workflow build the site and performs the deploy using `actions/deploy-pages`
 
 > [!NOTE]

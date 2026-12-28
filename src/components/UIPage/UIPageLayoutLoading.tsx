@@ -9,8 +9,7 @@ export function UIPageLayoutLoading() {
             'text-align': 'center',
             padding: '2rem',
             'font-size': '2rem',
-          }}
-        >
+          }}>
           Loading...
         </div>
       }

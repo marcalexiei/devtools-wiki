@@ -1,10 +1,12 @@
 import { fireEvent, render, screen } from '@solidjs/testing-library';
 import { describe, expect, it, vitest } from 'vitest';
+
 import {
   ThemeContextProvider,
   type ThemeValue,
   type useThemeContext,
 } from '../../../Theme/ThemeContext.tsx';
+
 import { AppHeaderThemeSwitch } from './AppHeaderThemeSwitch.tsx';
 
 const mocks = vitest.hoisted(() => {
@@ -46,9 +48,7 @@ describe('<AppHeaderThemeSwitch />', () => {
 
     expect(mocks.setThemeValue).not.toHaveBeenCalledOnce();
 
-    fireEvent.click(
-      screen.getByRole('radio', { name: 'Light theme', checked: false }),
-    );
+    fireEvent.click(screen.getByRole('radio', { name: 'Light theme', checked: false }));
 
     expect(mocks.setThemeValue).toHaveBeenCalledOnce();
 
