@@ -8,6 +8,16 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
+    groups:
+      actions-marcalexiei:
+        applies-to: 'version-updates'
+        patterns:
+          - 'marcalexiei/*'
+
+      actions-github:
+        applies-to: 'version-updates'
+        patterns:
+          - 'actions/*'
 
   - package-ecosystem: 'npm'
     directory: '/'
@@ -16,36 +26,42 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
+    ignore:
+      # Solid 2: remove these four once all of them have a stable release for it, and migrate together
+      - dependency-name: 'solid-js'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@solidjs/router'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@solidjs/testing-library'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@tanstack/solid-query'
+        update-types: ['version-update:semver-major']
+      # Vite's peer range only accepts 1.x: remove once it lists 2.x
+      - dependency-name: 'sass-embedded'
+        update-types: ['version-update:semver-major']
+      # kept on the major of the Node version in .nvmrc
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+    # A dependency joins the first group it matches, so order is significant.
     groups:
       solid:
         applies-to: 'version-updates'
-        dependency-type: 'production'
         patterns:
-          - '@solidjs/router'
+          - '@solidjs/*'
+          - '@tanstack/solid-query'
           - 'solid-js'
 
-      dev-build:
+      # tied by peer ranges, so their majors must move together
+      vite:
         applies-to: 'version-updates'
-        dependency-type: 'development'
         patterns:
-          - '@types/node'
-          - 'sass-embedded'
+          - '@testing-library/jest-dom'
           - 'vite'
           - 'vite-plugin-solid'
-          - 'typescript'
-
-      dev-test:
-        applies-to: 'version-updates'
-        dependency-type: 'development'
-        patterns:
-          - '@testing-library/*'
-          - '@solidjs/testing-library'
-          - 'happy-dom'
           - 'vitest'
 
       lint:
         applies-to: 'version-updates'
-        dependency-type: 'development'
         patterns:
           - '@marcalexiei/oxfmt-config'
           - '@marcalexiei/oxlint-config'
@@ -53,3 +69,19 @@ updates:
           - 'oxfmt'
           - 'oxlint'
           - 'oxlint-tsgolint'
+
+      stylelint:
+        applies-to: 'version-updates'
+        patterns:
+          - '@marcalexiei/stylelint-config'
+          - 'stylelint'
+          - 'stylelint-*'
+
+      # Everything else is independent: each major gets its own PR
+      minor-and-patch:
+        applies-to: 'version-updates'
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
