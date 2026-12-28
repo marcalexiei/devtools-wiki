@@ -20,10 +20,10 @@ Once finished will be deployed using github pages.
 [`vite`]: https://vite.dev
 [`vitest`]: https://vitest.dev
 
-| Feature                  | Used library                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------- |
-| Application core         | [`solidjs`]                                                                  |
-| Async request management | [`@tanstack/solid-query`]                                                    |
-| Format and lint          | [`oxfmt`], [`oxlint`], [`stylelint`] ([custom rules](./stylelint/README.md)) |
-| Build                    | [`vite`]                                                                     |
-| Unit test                | [`vitest`]                                                                   |
+| Feature                  | Used library                         |
+| ------------------------ | ------------------------------------ |
+| Application core         | [`solidjs`]                          |
+| Async request management | [`@tanstack/solid-query`]            |
+| Format and lint          | [`oxfmt`], [`oxlint`], [`stylelint`] |
+| Build                    | [`vite`]                             |
+| Unit test                | [`vitest`]                           |

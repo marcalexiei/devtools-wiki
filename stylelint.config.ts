@@ -2,12 +2,6 @@ import type { Config } from 'stylelint';
 
 export default {
   extends: ['@marcalexiei/stylelint-config'],
-  plugins: ['./stylelint/plugin.ts'],
-
-  rules: {
-    'devtools-wiki/motion-no-preference': true,
-    'devtools-wiki/theme-no-missing-property': true,
-  },
 
   overrides: [
     {

@@ -24,9 +24,7 @@
     "lint:fix": "oxlint --fix",
     "lint:css": "stylelint \"src/**/*.{css,scss}\" --max-warnings 0",
     "lint:css:fix": "pnpm run lint:css --fix",
-    "lint:css:docs": "stylelint-doc-generator --check",
-    "lint:css:docs:fix": "stylelint-doc-generator",
-    "validate": "pnpm run \"/^(build|lint|lint:css|lint:css:docs|format|typecheck)$/\" && pnpm run test --run"
+    "validate": "pnpm run \"/^(build|lint|lint:css|format|typecheck)$/\" && pnpm run test --run"
   },
   "dependencies": {
     "@solidjs/router": "1.0.3",
@@ -46,11 +44,8 @@
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
-    "postcss": "8.5.35",
-    "postcss-scss": "4.0.9",
     "sass-embedded": "1.109.0",
     "stylelint": "18.3.0",
-    "stylelint-doc-generator": "0.1.0",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vite-plugin-solid": "2.11.17",

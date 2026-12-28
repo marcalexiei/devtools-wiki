@@ -27,7 +27,6 @@ jobs:
           - format:check
           - lint
           - lint:css
-          - lint:css:docs
           - typecheck
           - build
           - test
