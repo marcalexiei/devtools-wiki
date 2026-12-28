@@ -1,4 +1,5 @@
 allowBuilds:
+  '@parcel/watcher': false # only `sass --watch` uses it
   esbuild: true
 
 minimumReleaseAge: 1440
@@ -7,6 +8,11 @@ dedupePeers: true
 dedupePeerDependents: true
 
 autoDedupe: true
+
+peerDependencyRules:
+  allowedVersions:
+    # vitest 5 needs jest-dom 8, which the plugin's range does not list yet
+    'vite-plugin-solid>@testing-library/jest-dom': '8'
 
 lockfile:
   includeResolutionSettings: true

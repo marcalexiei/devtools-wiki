@@ -1,6 +1,6 @@
 /// <reference types="vitest" />
 /// <reference types="vite/client" />
-/// <reference types="@testing-library/jest-dom" />
+/// <reference types="@testing-library/jest-dom/vitest" />
 import solidPlugin from 'vite-plugin-solid';
 import { defineConfig } from 'vitest/config';
 // import devtools from 'solid-devtools/vite';
@@ -13,10 +13,8 @@ export default defineConfig({
     // if you have few tests, try commenting this
     // out to improve performance:
     isolate: true,
-    poolOptions: {
-      // Node 25+ ships a global `localStorage` that shadows happy-dom's
-      forks: { execArgv: ['--no-experimental-webstorage'] },
-    },
+    // Node 25+ ships a global `localStorage` that shadows happy-dom's
+    execArgv: ['--no-experimental-webstorage'],
   },
   server: {
     port: 3000,
