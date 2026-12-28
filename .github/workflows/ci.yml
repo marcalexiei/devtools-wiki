@@ -18,6 +18,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     strategy:
       fail-fast: true
@@ -31,15 +32,27 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Dependencies
-        uses: marcalexiei/github-actions/setup-node-and-pnpm@202034e58f261f22076013cc79dac8aa57546b57 # v5.0.0
+        uses: marcalexiei/github-actions/setup-node-and-pnpm@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
         with:
           save-cache: ${{ matrix.script == 'lint' }} # the legs share one cache key
 
       - name: Run ${{ matrix.script }}
         run: pnpm run ${{ matrix.script }}
+
+  github-actions-audit:
+    name: GitHub Actions audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # required to check out the repository
+    steps:
+      - name: Audit GitHub Actions
+        uses: marcalexiei/github-actions/audit-github-actions@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
 
   ci-ok:
     name: CI OK
@@ -48,11 +61,12 @@ jobs:
     if: always()
     needs:
       - check
+      - github-actions-audit
     permissions:
       actions: read # required to list the run's jobs
       contents: read # required to read the workflow file
     steps:
       - name: Check needed jobs
-        uses: marcalexiei/github-actions/check-needs@202034e58f261f22076013cc79dac8aa57546b57 # v5.0.0
+        uses: marcalexiei/github-actions/check-needs@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
         with:
           needs: ${{ toJSON(needs) }}
