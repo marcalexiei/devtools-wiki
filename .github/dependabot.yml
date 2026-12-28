@@ -70,6 +70,13 @@ updates:
           - 'oxlint'
           - 'oxlint-tsgolint'
 
+      stylelint:
+        applies-to: 'version-updates'
+        patterns:
+          - '@marcalexiei/stylelint-config'
+          - 'stylelint'
+          - 'stylelint-*'
+
       # Everything else is independent: each major gets its own PR
       minor-and-patch:
         applies-to: 'version-updates'
