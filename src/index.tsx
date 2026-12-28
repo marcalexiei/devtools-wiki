@@ -1,4 +1,5 @@
 import { Navigate, Route, Router } from '@solidjs/router';
+import type { RouteSectionProps } from '@solidjs/router';
 import { QueryClientProvider } from '@tanstack/solid-query';
 import { ErrorBoundary, lazy, Suspense } from 'solid-js';
 import { render } from 'solid-js/web';
@@ -45,7 +46,9 @@ render(
               <Route path="outgoing" component={Outgoing} />
               <Route
                 path="category/:category"
-                component={(props) => <CategoryArticles categoryID={props.params.category} />}
+                component={(props: RouteSectionProps) => (
+                  <CategoryArticles categoryID={props.params.category ?? ''} />
+                )}
               />
               <Route path="*" component={AppPage404} />
             </Router>
