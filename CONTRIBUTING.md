@@ -20,7 +20,7 @@ pnpm validate
 
 ## Adding dependency or a dev dependency
 
-When installing a new dependency check if it can be added to one of dependabot groups on [dependabot.yml](.github/dependabot.yml)
+When installing a new dependency check if it can be added to one of the Renovate groups on [renovate.json5](.github/renovate.json5)
 
 ## Build and deploy
 
