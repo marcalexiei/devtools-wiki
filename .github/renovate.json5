@@ -1,0 +1,58 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+
+  extends: ['github>marcalexiei/configs:renovate-preset.json5'],
+
+  packageRules: [
+    {
+      matchManagers: ['github-actions'],
+      matchPackageNames: ['actions/*'],
+      groupName: 'actions-github',
+    },
+
+    // Everything without a group below; each major gets its own PR.
+    {
+      matchManagers: ['npm'],
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'minor-and-patch',
+    },
+    {
+      matchPackageNames: ['@solidjs/*', '@tanstack/solid-query', 'solid-js'],
+      groupName: 'solid',
+    },
+    // Tied by peer ranges, so their majors must move together.
+    {
+      matchPackageNames: ['@testing-library/jest-dom', 'vite', 'vite-plugin-solid', 'vitest'],
+      groupName: 'vite',
+    },
+    {
+      matchPackageNames: [
+        '@marcalexiei/oxfmt-config',
+        '@marcalexiei/oxlint-config',
+        'eslint-plugin-solid',
+        'oxfmt',
+        'oxlint',
+        'oxlint-tsgolint',
+      ],
+      groupName: 'lint',
+    },
+    {
+      matchPackageNames: ['@marcalexiei/stylelint-config', 'stylelint', 'stylelint-*'],
+      groupName: 'stylelint',
+    },
+
+    // Solid 2: remove once all four have a stable release for it, and migrate together.
+    {
+      matchPackageNames: [
+        'solid-js',
+        '@solidjs/router',
+        '@solidjs/testing-library',
+        '@tanstack/solid-query',
+      ],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+    // Vite's peer range only accepts 1.x: remove once it lists 2.x.
+    { matchPackageNames: ['sass-embedded'], matchUpdateTypes: ['major'], enabled: false },
+  ],
+}
