@@ -35,7 +35,7 @@
   "devDependencies": {
     "@marcalexiei/oxfmt-config": "2.0.2",
     "@marcalexiei/oxlint-config": "1.13.3",
-    "@marcalexiei/stylelint-config": "1.1.0",
+    "@marcalexiei/stylelint-config": "1.1.1",
     "@solidjs/testing-library": "0.8.10",
     "@testing-library/jest-dom": "8.0.0",
     "@types/node": "26.6.12",
